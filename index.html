@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Live Driver Tracking</title>
+    <style>
+      /* Make the map full screen */
+      #map {
+        height: 100vh;
+        width: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <h3>Live Driver Tracking Map</h3>
+    <div id="map"></div>
+
+    <!-- Place the script tag at the bottom to ensure the DOM is fully loaded before it runs -->
+    <script>
+      let drivers = [
+        {
+          name: "Driver 1",
+          lat: 24.8607,
+          lng: 67.0011,
+          marker: null,
+        },
+        {
+          name: "Driver 2",
+          lat: 24.8978,
+          lng: 67.0428,
+          marker: null,
+        },
+        {
+          name: "Driver 3",
+          lat: 24.8756,
+          lng: 67.0327,
+          marker: null,
+        },
+        {
+          name: "Driver 4",
+          lat: 24.8483,
+          lng: 67.0692,
+          marker: null,
+        },
+        {
+          name: "Driver 5",
+          lat: 24.8292,
+          lng: 67.0815,
+          marker: null,
+        },
+      ];
+
+      let map;
+
+      function initMap() {
+        // Initialize map centered in Karachi
+        map = new google.maps.Map(document.getElementById("map"), {
+          center: { lat: 24.8607, lng: 67.0011 },
+          zoom: 12,
+        });
+
+        // Custom icon for drivers
+        const carIcon = {
+          url: './car.png', // Path to your custom car icon
+          scaledSize: new google.maps.Size(50, 50), // Scaled size of the icon
+          origin: new google.maps.Point(0, 0), // Origin point of the icon (optional)
+          anchor: new google.maps.Point(25, 25), // Anchor point of the icon (optional)
+        };
+
+        // Initialize driver markers with custom icon
+        drivers.forEach((driver, index) => {
+          const marker = new google.maps.Marker({
+            position: { lat: driver.lat, lng: driver.lng },
+            map: map,
+            icon: carIcon, // Use the custom car icon
+            title: driver.name,
+          });
+
+          // Store marker reference for future updates
+          drivers[index].marker = marker;
+        });
+
+        // Simulate live location updates
+        simulateDriverMovement();
+      }
+
+      // Function to simulate movement of drivers
+      function simulateDriverMovement() {
+        setInterval(() => {
+          drivers.forEach((driver, index) => {
+            // Simulate small random movement in lat/lng
+            let newLat = driver.lat + (Math.random() - 0.5) * 0.001;
+            let newLng = driver.lng + (Math.random() - 0.5) * 0.001;
+
+            // Update driver location
+            driver.lat = newLat;
+            driver.lng = newLng;
+
+            // Update the marker position on the map
+            driver.marker.setPosition(new google.maps.LatLng(newLat, newLng));
+          });
+        }, 2000); // Update every 2 seconds
+      }
+    </script>
+
+    <script
+      src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAzgf2kEFI70LPeqHpKmfMNvucLZSgEMmI&callback=initMap"
+      async
+      defer
+    ></script>
+  </body>
+</html>
